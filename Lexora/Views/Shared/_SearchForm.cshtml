@@ -1,0 +1,25 @@
+﻿@model string
+
+<form asp-controller="Search"
+      asp-action="Index"
+      method="get"
+      class="search-form">
+
+    <label for="search-query">
+        Search articles
+    </label>
+
+    <div class="search-input-group">
+        <input type="search"
+               id="search-query"
+               name="q"
+               value="@Model"
+               maxlength="100"
+               placeholder="What are you curious about?"
+               autocomplete="off" />
+
+        <button type="submit">
+            Search
+        </button>
+    </div>
+</form>

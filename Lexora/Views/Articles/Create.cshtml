@@ -1,0 +1,141 @@
+﻿@model AdminArticleFormViewModel
+
+@{
+    ViewData["Title"] = "Create Article";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page">
+
+    <header class="admin-page-header">
+        <div>
+            <span class="eyebrow">CONTENT MANAGEMENT</span>
+            <h1>Create Article</h1>
+            <p>Write and publish a new article.</p>
+        </div>
+    </header>
+
+    <section class="admin-panel form-panel">
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary"></div>
+
+            <div class="form-grid">
+
+                <div class="form-field full-width">
+                    <label asp-for="Title">Article Title</label>
+                    <input asp-for="Title"
+                           autocomplete="off"
+                           placeholder="Enter article title" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Slug">URL Slug</label>
+                    <input asp-for="Slug"
+                           autocomplete="off"
+                           placeholder="example-article" />
+                    <span asp-validation-for="Slug"></span>
+                    <small>Use lowercase English letters, numbers and hyphens.</small>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="CategoryId">Category</label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="Model.Categories">
+                        <option value="0">Select a category</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Excerpt">Short Description</label>
+                    <textarea asp-for="Excerpt"
+                              rows="3"
+                              placeholder="Write a short introduction..."></textarea>
+                    <span asp-validation-for="Excerpt"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Content">Article Content</label>
+
+                    <textarea asp-for="Content"
+                              rows="16"
+                              class="content-editor"
+                              placeholder="Write your article here..."></textarea>
+
+                    <span asp-validation-for="Content"></span>
+
+                    <small>
+                        Article content is currently saved as plain text.
+                    </small>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="FeaturedImage">Featured Image</label>
+
+                    <input asp-for="FeaturedImage"
+                           type="file"
+                           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                    <span asp-validation-for="FeaturedImage"></span>
+
+                    <small>
+                        JPG, PNG or WEBP. Maximum size: 5 MB.
+                    </small>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="MetaTitle">SEO Meta Title</label>
+                    <input asp-for="MetaTitle" />
+                    <span asp-validation-for="MetaTitle"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="MetaDescription">
+                        SEO Meta Description
+                    </label>
+
+                    <textarea asp-for="MetaDescription"
+                              rows="3"></textarea>
+
+                    <span asp-validation-for="MetaDescription"></span>
+                </div>
+
+                <div class="form-field full-width checkbox-field">
+                    <input asp-for="IsPublished" />
+
+                    <label asp-for="IsPublished">
+                        Publish this article immediately
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="admin-button">
+                    Save Article
+                </button>
+
+                <a asp-action="Index" class="secondary-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

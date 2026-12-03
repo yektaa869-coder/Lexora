@@ -1,0 +1,65 @@
+﻿@model AdminCategoryFormViewModel
+
+@{
+    ViewData["Title"] = "ویرایش دسته‌بندی";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page">
+    <header class="admin-page-header">
+        <div>
+            <span class="eyebrow">سازماندهی محتوا</span>
+            <h1>ویرایش دسته‌بندی</h1>
+            <p>اطلاعات این دسته‌بندی را به‌روزرسانی کنید.</p>
+        </div>
+    </header>
+
+    <section class="admin-panel form-panel">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label asp-for="Name">نام دسته‌بندی</label>
+                    <input asp-for="Name" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Slug">نامک (URL Slug)</label>
+                    <input asp-for="Slug" />
+                    <span asp-validation-for="Slug"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Description">توضیحات</label>
+                    <textarea asp-for="Description" rows="5"></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+
+                <div class="form-field full-width checkbox-field">
+                    <input asp-for="IsActive" />
+                    <label asp-for="IsActive">
+                        دسته‌بندی فعال است
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="admin-button">
+                    به‌روزرسانی دسته‌بندی
+                </button>
+
+                <a asp-action="Index" class="secondary-button">
+                    انصراف
+                </a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

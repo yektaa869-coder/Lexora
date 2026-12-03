@@ -1,0 +1,89 @@
+﻿@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "داشبورد";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page">
+    <header class="admin-page-header">
+        <div>
+            <span class="eyebrow">مرکز کنترل</span>
+            <h1>داشبورد</h1>
+            <p>نمای کلی وب‌سایت لکسورا.</p>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>کل مقالات</span>
+            <strong>@Model.TotalArticles</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>منتشر شده</span>
+            <strong>@Model.PublishedArticles</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>پیش‌نویس‌ها</span>
+            <strong>@Model.DraftArticles</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>دسته‌بندی‌ها</span>
+            <strong>@Model.TotalCategories</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>کاربران</span>
+            <strong>@Model.TotalUsers</strong>
+        </article>
+    </div>
+
+    <section class="admin-panel">
+        <div class="panel-heading">
+            <h2>آخرین مقالات</h2>
+
+            <a asp-area="Admin"
+               asp-controller="Articles"
+               asp-action="Index">
+                مشاهده همه
+            </a>
+        </div>
+
+        @if (Model.RecentArticles.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>هنوز مقاله‌ای ثبت نشده است</h3>
+                <p>اولین مقاله خود را ایجاد کنید تا اینجا نمایش داده شود.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>عنوان</th>
+                            <th>دسته‌بندی</th>
+                            <th>تاریخ انتشار</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var article in Model.RecentArticles)
+                        {
+                            <tr>
+                                <td>@article.Title</td>
+                                <td>@article.CategoryName</td>
+                                <td>
+                                    @(article.PublishedAt?.ToString("MMM dd, yyyy") ?? "پیش‌نویس")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>

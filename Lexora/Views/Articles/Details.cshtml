@@ -1,0 +1,59 @@
+﻿
+@model Article
+
+@{
+    ViewData["Title"] = Model.MetaTitle ?? Model.Title;
+    ViewData["Description"] = Model.MetaDescription ?? Model.Excerpt;
+}
+
+<article class="article-details">
+
+    <div class="container article-container">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="back-link">
+            ← بازگشت به صفحه اصلی
+        </a>
+
+        <div class="article-header">
+
+            <span class="article-category">
+                @Model.Category.Name
+            </span>
+
+            <h1>@Model.Title</h1>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Excerpt))
+            {
+                <p class="article-lead">
+                    @Model.Excerpt
+                </p>
+            }
+
+            <div class="article-date">
+                @Model.PublishedAt?.ToString("yyyy/MM/dd")
+            </div>
+
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.FeaturedImageUrl))
+        {
+            <div class="article-cover">
+                <img src="@Model.FeaturedImageUrl"
+                     alt="@Model.Title" />
+            </div>
+        }
+
+        <div class="article-content">
+            @Model.Content
+        </div>
+
+        <div class="article-end">
+            <span>LEXORA</span>
+            <p>Discover More. Know Better.</p>
+        </div>
+
+    </div>
+
+</article>

@@ -1,0 +1,64 @@
+﻿@model AdminCategoryFormViewModel
+
+@{
+    ViewData["Title"] = "ایجاد دسته‌بندی";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page">
+    <header class="admin-page-header">
+        <div>
+            <span class="eyebrow">سازماندهی محتوا</span>
+            <h1>ایجاد دسته‌بندی</h1>
+            <p>یک موضوع جدید به لکسورا اضافه کنید.</p>
+        </div>
+    </header>
+
+    <section class="admin-panel form-panel">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label asp-for="Name">نام دسته‌بندی</label>
+                    <input asp-for="Name" placeholder="برای مثال: تغذیه" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Slug">نامک (URL Slug)</label>
+                    <input asp-for="Slug" placeholder="nutrition" />
+                    <span asp-validation-for="Slug"></span>
+                    <small>از حروف کوچک انگلیسی، اعداد و خط تیره استفاده کنید.</small>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Description">توضیحات</label>
+                    <textarea asp-for="Description" rows="5"></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+
+                <div class="form-field full-width checkbox-field">
+                    <input asp-for="IsActive" />
+                    <label asp-for="IsActive">
+                        دسته‌بندی فعال است
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="admin-button">
+                    ذخیره دسته‌بندی
+                </button>
+
+                <a asp-action="Index" class="secondary-button">
+                    انصراف
+                </a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

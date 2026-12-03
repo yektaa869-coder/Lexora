@@ -1,0 +1,25 @@
+﻿
+@model Lexora.ViewModels.StaticPageViewModel
+
+<link rel="stylesheet"
+      href="~/css/pages.css"
+      asp-append-version="true" />
+
+<main class="static-page">
+    <header class="static-page-hero">
+        <span class="static-eyebrow">@Model.Eyebrow</span>
+        <h1>@Model.Title</h1>
+        <p>@Model.Intro</p>
+    </header>
+
+    <div class="static-page-content">
+        @foreach (var item in Model.Sections)
+        {
+            <section class="static-section">
+                <h2>@item.Heading</h2>
+                <p>@item.Content</p>
+            </section>
+        }
+    </div>
+</main>
+

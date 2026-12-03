@@ -1,0 +1,197 @@
+﻿@model HomeViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "کشف بیشتر، دانستن بهتر";
+    ViewData["Description"] = "لکسورا؛ مجله‌ای برای کشف موضوعات جذاب از علم و طبیعت تا بدن انسان، تغذیه و کیهان.";
+}
+
+<div class="lexora-home" dir="rtl">
+
+    <section class="hero-section" dir="ltr">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <span class="hero-eyebrow">
+                <span class="eyebrow-line"></span>
+                LEXORA MAGAZINE
+            </span>
+
+            <h1>
+                Discover More.
+                <span>Know Better.</span>
+            </h1>
+
+            <p dir="rtl">
+                مجله‌ای برای کشف دنیای علم، طبیعت،
+                بدن انسان، تغذیه و شگفتی‌های جهان.
+            </p>
+
+            <a href="#categories" class="primary-button" dir="rtl">
+                شروع کاوش
+                <span>←</span>
+            </a>
+        </div>
+
+        <a href="#categories" class="hero-scroll" aria-label="رفتن به دسته‌بندی‌ها">
+            ↓
+        </a>
+    </section>
+
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="category-grid">
+                @if (Model.Categories.Any())
+                {
+                    @foreach (var category in Model.Categories)
+                    {
+                        var key = $"{category.Name} {category.Slug}".ToLowerInvariant();
+
+                        var categoryIcon =
+                            key.Contains("کیهان") || key.Contains("فضا") ||
+                            key.Contains("space") || key.Contains("cosmos")
+                                ? "🪐"
+                            : key.Contains("طبیعت") || key.Contains("محیط") ||
+                              key.Contains("nature")
+                                ? "🌱"
+                            : key.Contains("بدن") || key.Contains("انسان") ||
+                              key.Contains("body") || key.Contains("human")
+                                ? "🫀"
+                            : key.Contains("تغذیه") || key.Contains("غذا") ||
+                              key.Contains("nutrition") || key.Contains("food")
+                                ? "🍎"
+                            : key.Contains("علم") || key.Contains("science")
+                                ? "⚗️"
+                            : "✦";
+
+                        <a asp-controller="Categories"
+                           asp-action="Details"
+                           asp-route-slug="@category.Slug"
+                           class="category-card">
+
+                            <span class="category-icon" aria-hidden="true">
+                                @categoryIcon
+                            </span>
+
+                            <span class="category-card-content">
+                                <strong>@category.Name</strong>
+                                <small>بیشتر کشف کنید</small>
+                            </span>
+
+                            <span class="category-arrow">←</span>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <h3>دسته‌بندی‌ها هنوز ایجاد نشده‌اند</h3>
+                        <p>پس از ایجاد دسته‌بندی‌ها در پنل مدیریت، این بخش نمایش داده می‌شود.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="articles-section" id="latest">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="heading-title">
+                    <span class="heading-line"></span>
+                    <div>
+                        <span class="eyebrow">تازه‌ها در لکسورا</span>
+                        <h2>جدیدترین مقالات</h2>
+                    </div>
+                </div>
+
+                <a asp-controller="Search"
+                   asp-action="Index"
+                   class="view-all-link">
+                    مشاهده همه
+                    <span>←</span>
+                </a>
+            </div>
+
+            @if (Model.LatestArticles.Any())
+            {
+                <div class="article-grid">
+                    @foreach (var article in Model.LatestArticles)
+                    {
+                        <article class="article-card">
+
+                            <a asp-controller="Articles"
+                               asp-action="Details"
+                               asp-route-slug="@article.Slug"
+                               class="article-image">
+
+                                @if (!string.IsNullOrWhiteSpace(article.FeaturedImageUrl))
+                                {
+                                    <img src="@article.FeaturedImageUrl"
+                                         alt="@article.Title"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="image-placeholder">
+                                        <span>LEXORA</span>
+                                    </div>
+                                }
+
+                                <span class="article-category-badge">
+                                    @article.CategoryName
+                                </span>
+                            </a>
+
+                            <div class="article-info">
+                                <h3>
+                                    <a asp-controller="Articles"
+                                       asp-action="Details"
+                                       asp-route-slug="@article.Slug">
+                                        @article.Title
+                                    </a>
+                                </h3>
+
+                                @if (!string.IsNullOrWhiteSpace(article.Excerpt))
+                                {
+                                    <p>@article.Excerpt</p>
+                                }
+
+                                <div class="article-meta">
+                                    <span>
+                                        @if (article.PublishedAt.HasValue)
+                                        {
+                                            @article.PublishedAt.Value.ToString(
+                                                "yyyy MMMM dd",
+                                                new CultureInfo("fa-IR"))
+                                        }
+                                        else
+                                        {
+                                            <text>تازه منتشر شده</text>
+                                        }
+                                    </span>
+
+                                    <a asp-controller="Articles"
+                                       asp-action="Details"
+                                       asp-route-slug="@article.Slug">
+                                        مطالعه مقاله
+                                        <span>←</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h3>اولین مقاله‌ها در راه‌اند</h3>
+                    <p>به‌زودی مطالب خواندنی لکسورا در این بخش منتشر می‌شوند.</p>
+                </div>
+            }
+
+        </div>
+    </section>
+
+</div>

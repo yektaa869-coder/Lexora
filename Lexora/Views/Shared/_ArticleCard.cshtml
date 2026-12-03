@@ -1,0 +1,52 @@
+﻿@model ArticleCardViewModel
+
+<article class="article-card">
+
+    @if (!string.IsNullOrWhiteSpace(Model.FeaturedImageUrl))
+    {
+        <a asp-controller="Articles"
+           asp-action="Details"
+           asp-route-slug="@Model.Slug"
+           class="article-image-link">
+
+            <img src="@Model.FeaturedImageUrl"
+                 alt="@Model.Title"
+                 loading="lazy" />
+        </a>
+    }
+
+    <div class="article-card-content">
+
+        <span class="article-category">
+            @Model.CategoryName
+        </span>
+
+        <h2>
+            <a asp-controller="Articles"
+               asp-action="Details"
+               asp-route-slug="@Model.Slug">
+                @Model.Title
+            </a>
+        </h2>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Excerpt))
+        {
+            <p>@Model.Excerpt</p>
+        }
+
+        @if (Model.PublishedAt.HasValue)
+        {
+            <time datetime="@Model.PublishedAt.Value.ToString("yyyy-MM-dd")">
+                @Model.PublishedAt.Value.ToString("MMM dd, yyyy")
+            </time>
+        }
+
+        <a asp-controller="Articles"
+           asp-action="Details"
+           asp-route-slug="@Model.Slug"
+           class="read-more">
+            Read Article
+        </a>
+
+    </div>
+</article>

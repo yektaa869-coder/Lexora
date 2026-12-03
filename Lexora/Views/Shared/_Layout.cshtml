@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@(ViewData["Title"] ?? "Lexora") | Lexora</title>
+
+    <meta name="description"
+          content="@(ViewData["Description"] ?? "Lexora؛ مجله‌ای برای کشف موضوعات جذاب دنیای اطراف ما.")" />
+
+    <meta name="theme-color" content="#071321" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="brand"
+               aria-label="صفحه اصلی Lexora">
+                Lexora<span>.</span>
+            </a>
+
+            <nav class="main-nav" aria-label="منوی اصلی">
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    خانه
+                </a>
+
+                <a asp-controller="Categories"
+                   asp-action="Index">
+                    دسته‌بندی‌ها
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   asp-fragment="latest">
+                    تازه‌ترین مقالات
+                </a>
+
+                <a asp-controller="Search"
+                   asp-action="Index">
+                    جست‌وجو
+                </a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <a asp-controller="Search"
+                   asp-action="Index"
+                   class="header-icon"
+                   aria-label="جست‌وجو">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                </a>
+
+                <a asp-controller="Search"
+                   asp-action="Index"
+                   class="header-button">
+                    کشف کن
+                    <span>←</span>
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <div class="footer-brand-area">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="footer-brand">
+                    Lexora<span>.</span>
+                </a>
+
+                <p>Discover More. Know Better.</p>
+            </div>
+
+            <div class="footer-links">
+                <a asp-controller="Home" asp-action="Index">خانه</a>
+                <a asp-controller="Categories" asp-action="Index">دسته‌بندی‌ها</a>
+                <a asp-controller="Search" asp-action="Index">جست‌وجو</a>
+            </div>
+
+            <div class="footer-copy">
+                © @DateTime.UtcNow.Year Lexora
+            </div>
+
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

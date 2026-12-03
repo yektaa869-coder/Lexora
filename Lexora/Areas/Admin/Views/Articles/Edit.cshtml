@@ -1,0 +1,112 @@
+﻿@model AdminArticleFormViewModel
+
+@{
+    ViewData["Title"] = "ویرایش مقاله";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page">
+    <header class="admin-page-header">
+        <div>
+            <span class="eyebrow">مدیریت محتوا</span>
+            <h1>ویرایش مقاله</h1>
+            <p>اطلاعات و محتوای مقاله خود را به‌روزرسانی کنید.</p>
+        </div>
+    </header>
+
+    <section class="admin-panel form-panel">
+        <form asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary"></div>
+
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label asp-for="Title">عنوان مقاله</label>
+                    <input asp-for="Title" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Slug">نامک (URL Slug)</label>
+                    <input asp-for="Slug" />
+                    <span asp-validation-for="Slug"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="CategoryId">دسته‌بندی</label>
+                    <select asp-for="CategoryId" asp-items="Model.Categories">
+                        <option value="0">یک دسته‌بندی انتخاب کنید</option>
+                    </select>
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Excerpt">توضیحات کوتاه</label>
+                    <textarea asp-for="Excerpt" rows="3"></textarea>
+                    <span asp-validation-for="Excerpt"></span>
+                </div>
+
+                <div class="form-field full-width">
+                    <label asp-for="Content">محتوای مقاله</label>
+                    <textarea asp-for="Content" rows="16" class="content-editor"></textarea>
+                    <span asp-validation-for="Content"></span>
+                    <small>محتوای مقاله در حال حاضر به صورت متن ساده ذخیره و نمایش داده می‌شود.</small>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ExistingImageUrl))
+                {
+                    <div class="form-field full-width">
+                        <label>تصویر شاخص فعلی</label>
+                        <img src="@Model.ExistingImageUrl" alt="تصویر مقاله" class="current-image" />
+                    </div>
+                }
+
+                <div class="form-field full-width">
+                    <label asp-for="FeaturedImage">تغییر تصویر شاخص</label>
+                    <input asp-for="FeaturedImage" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                    <span asp-validation-for="FeaturedImage"></span>
+                    <small>برای نگه داشتن تصویر فعلی، خالی بگذارید. حداکثر حجم: ۵ مگابایت.</small>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="MetaTitle">عنوان متای سئو</label>
+                    <input asp-for="MetaTitle" />
+                    <span asp-validation-for="MetaTitle"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="MetaDescription">توضیحات متای سئو</label>
+                    <textarea asp-for="MetaDescription" rows="3"></textarea>
+                    <span asp-validation-for="MetaDescription"></span>
+                </div>
+
+                <div class="form-field full-width checkbox-field">
+                    <input asp-for="IsPublished" />
+                    <label asp-for="IsPublished">
+                        منتشر شده
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="admin-button">
+                    به‌روزرسانی مقاله
+                </button>
+
+                <a asp-action="Index" class="secondary-button">
+                    انصراف
+                </a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

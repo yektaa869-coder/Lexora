@@ -1,0 +1,70 @@
+﻿@model Lexora.ViewModels.AdminLoginViewModel
+
+@{
+    ViewData["Title"] = "ورود ادمین";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ورود ادمین - لکسورا</title>
+
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+            body {
+                font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+            }
+    </style>
+</head>
+<body class="login-body">
+
+    <main class="login-container">
+        <a asp-controller="Home" asp-action="Index" class="login-brand">
+            LEXORA<span>.</span>
+        </a>
+
+        <div class="login-card">
+            <span class="eyebrow">مرکز کنترل</span>
+            <h1>خوش آمدید</h1>
+            <p>برای مدیریت وب‌سایت خود وارد شوید.</p>
+
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="form-field">
+                    <label asp-for="Email">آدرس ایمیل</label>
+                    <input asp-for="Email" autocomplete="username" placeholder="admin@example.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Password">رمز عبور</label>
+                    <input asp-for="Password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="checkbox-field">
+                    <input asp-for="RememberMe" />
+                    <label asp-for="RememberMe">مرا به خاطر بسپار</label>
+                </div>
+
+                <button type="submit" class="admin-button login-button">
+                    ورود
+                </button>
+            </form>
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="back-to-site">
+            بازگشت به لکسورا
+        </a>
+    </main>
+
+</body>
+</html>

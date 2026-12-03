@@ -1,0 +1,186 @@
+﻿@model IEnumerable<Lexora.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<section class="categories-page">
+    <header class="categories-hero">
+        <span class="categories-eyebrow">EXPLORE KNOWLEDGE</span>
+        <h1>Explore Our Categories</h1>
+        <p>
+            Discover fascinating ideas and explore the world
+            through science, nature and knowledge.
+        </p>
+    </header>
+
+    <div class="categories-grid">
+        @foreach (var category in Model)
+        {
+            <article class="category-card">
+                <div class="category-card-top">
+                    <span class="category-number">
+                        @category.Id.ToString("00")
+                    </span>
+                    <span class="category-arrow">↗</span>
+                </div>
+
+                <div class="category-card-content">
+                    <h2>@category.Name</h2>
+
+                    @if (!string.IsNullOrWhiteSpace(category.Description))
+                    {
+                        <p>@category.Description</p>
+                    }
+                    else
+                    {
+                        <p>Explore articles and discover something new.</p>
+                    }
+
+                    <a asp-controller="Categories"
+                       asp-action="Details"
+                       asp-route-slug="@category.Slug">
+                        Explore Category
+                        <span>→</span>
+                    </a>
+                </div>
+            </article>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="categories-empty">
+            <h2>No categories available</h2>
+            <p>New categories will appear here soon.</p>
+        </div>
+    }
+</section>
+
+<style>
+    .categories-page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 75px 24px;
+    }
+
+    .categories-hero {
+        max-width: 720px;
+        margin: 0 auto 65px;
+        text-align: center;
+    }
+
+    .categories-eyebrow {
+        color: #b18b4b;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+    }
+
+    .categories-hero h1 {
+        color: #17243a;
+        font-size: clamp(32px, 5vw, 50px);
+        margin: 18px 0;
+    }
+
+    .categories-hero p {
+        color: #7c8490;
+        line-height: 1.9;
+        font-size: 16px;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .category-card {
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px;
+        background: #fff;
+        border: 1px solid #e9e9e7;
+        border-radius: 14px;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(23, 36, 58, .08);
+        }
+
+    .category-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .category-number {
+        color: #b18b4b;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .category-arrow {
+        color: #b18b4b;
+        font-size: 24px;
+    }
+
+    .category-card-content h2 {
+        color: #17243a;
+        font-size: 27px;
+        margin: 25px 0 12px;
+    }
+
+    .category-card-content p {
+        color: #7c8490;
+        line-height: 1.8;
+        min-height: 50px;
+    }
+
+    .category-card-content a {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        color: #17243a;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .category-card-content a span {
+            color: #b18b4b;
+            font-size: 20px;
+        }
+
+    .categories-empty {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f8f8f6;
+        border-radius: 12px;
+        color: #17243a;
+    }
+
+        .categories-empty p {
+            color: #7c8490;
+        }
+
+    @@media (max-width: 650px) {
+        .categories-page {
+            padding: 45px 16px;
+        }
+
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .category-card {
+            min-height: 230px;
+            padding: 24px;
+        }
+    }
+</style>

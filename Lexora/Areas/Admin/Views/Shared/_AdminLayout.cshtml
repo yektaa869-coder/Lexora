@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - پنل مدیریت لکسورا</title>
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+          
+    <!-- اضافه کردن فونت وزیرمتن برای پنل ادمین -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body, .admin-sidebar, .admin-main, .admin-nav a, button, input, select, textarea {
+            font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <div class="admin-shell">
+
+        <aside class="admin-sidebar">
+
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="admin-brand">
+                LEXORA<span>.</span>
+                <small>مرکز کنترل</small>
+            </a>
+
+            <nav class="admin-nav">
+
+                <a asp-area="Admin"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+                    داشبورد
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Articles"
+                   asp-action="Index">
+                    مقالات
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Categories"
+                   asp-action="Index">
+                    دسته‌بندی‌ها
+                </a>
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    مشاهده سایت
+                </a>
+
+            </nav>
+
+            <form asp-area=""
+                  asp-controller="Account"
+                  asp-action="Logout"
+                  method="post"
+                  class="logout-form">
+
+                <button type="submit">
+                    خروج از حساب
+                </button>
+
+            </form>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <div class="admin-topbar">
+                <span>مدیریت لکسورا</span>
+                <span>@User.Identity?.Name</span>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="admin-alert success">
+                    @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="admin-alert error">
+                    @TempData["Error"]
+                </div>
+            }
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <script src="~/js/admin.js"
+            asp-append-version="true"></script>
+
+    <!-- اضافه کردن ادیتور متن TinyMCE -->
+   <script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js"></script>
+        tinymce.init({
+            selector: '.content-editor',
+            language: 'fa',
+            directionality: 'rtl',
+            plugins: 'lists link image table code help wordcount',
+            toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | code',
+            height: 500
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
